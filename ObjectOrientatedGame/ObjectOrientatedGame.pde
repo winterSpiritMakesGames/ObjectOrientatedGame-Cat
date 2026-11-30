@@ -10,6 +10,7 @@ boolean isReset = false;
 boolean gameStart = false;
 boolean choiceDone = false;
 boolean trainingBool = false;
+boolean single = false;
 
 //int
 int randomMap;
@@ -60,7 +61,7 @@ void setup() {
 }
 
 void draw() {
- // background(startingScreen);
+  background(startingScreen);
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
@@ -76,7 +77,7 @@ void draw() {
     player.display();
     player.move();
   }
-  if (!multiplayer) {
+  if (single) {
     gameStart = true;
     player.display();
     player.move();
@@ -95,7 +96,7 @@ void mousePressed() {
     //check if the mouse is clicking where the single player button is
     if((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)){
       println("pressed singleplayer");
-      multiplayer = false;
+      single = true;
     }
     //check if the mouse is clicking where the multiplayer button is
     if((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)){
