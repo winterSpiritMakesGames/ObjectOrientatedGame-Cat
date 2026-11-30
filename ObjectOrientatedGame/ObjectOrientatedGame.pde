@@ -60,16 +60,28 @@ void setup() {
 }
 
 void draw() {
-  //background(startingScreen);
+ // background(startingScreen);
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
  //   rect(500, 200, 200, 100);
    image(singlePlayer, 300, 100, 350, 100);
+   //multiplayer button image
    image(multiPlayer, 375, 210, 275, 90);
-   image(training, 300, 320, 355, 90);
+   //training button image
+   image(training, 290, 310, 355, 100);
   }
   if (trainingBool) {
+    gameStart = true;
+    player.display();
+    player.move();
+  }
+  if (!multiplayer) {
+    gameStart = true;
+    player.display();
+    player.move();
+  }
+  if (multiplayer) {
     gameStart = true;
     player.display();
     player.move();
@@ -80,10 +92,22 @@ void draw() {
 }
 void mousePressed() {
   if (!gameStart) {
-    if ((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)) {
+    //check if the mouse is clicking where the single player button is
+    if((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)){
+      println("pressed singleplayer");
+      multiplayer = false;
+    }
+    //check if the mouse is clicking where the multiplayer button is
+    if((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)){
+      println("pressed multiplayer");
+      multiplayer = true;
+    }
+    //check if the mouse is clicking where the training button is.
+    if ((mouseX > 300 && mouseX < 600) && (mouseY >310 && mouseY <410)) {
       println("Pressed training");
       trainingBool = true;
     }
+    
   }
 }
 void keyPressed() {
