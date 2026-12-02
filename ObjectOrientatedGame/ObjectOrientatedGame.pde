@@ -19,7 +19,7 @@ int timer;
 //PVector (gravity)
 PVector gravity = new PVector(0, -9.8);
 
-//arrayLists
+//arrayListsrandom(255)
 ArrayList<Lives> lives = new ArrayList<Lives>();
 ArrayList<PImage> cat1Animations = new ArrayList<PImage>();
 
@@ -56,9 +56,6 @@ void setup() {
   multiPlayer = loadImage("Asset 2.png");
   training = loadImage("Asset 3.png");
   icon = loadImage("Asset 4.png");
-  for (int i = 0; i < 3; i++) {
-    lives.add(new Lives());
-  }
 }
 
 void draw() {
@@ -77,11 +74,17 @@ void draw() {
     gameStart = true;
     player1.display();
     player1.move();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
   }
   if (single) {
     gameStart = true;
     player1.display();
     player1.move();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
   }
   if (multiplayer) {
     gameStart = true;
@@ -89,6 +92,12 @@ void draw() {
     player1.move();
     player2.display();
     player2.move();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i + 500));
+    }
   }
   if (choiceDone) {
     println("Player Choice Selected");

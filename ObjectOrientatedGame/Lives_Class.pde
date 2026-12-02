@@ -1,8 +1,8 @@
 class Lives{
   
-  Lives(){
-    println("lives here");
-    
+  Lives(int x){
+   // println("lives here");
+    rect(x, 410, 25, 25);
   }
   
 }
