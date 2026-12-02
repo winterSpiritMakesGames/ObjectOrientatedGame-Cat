@@ -1,6 +1,6 @@
 /* USE WASD TO MOVE PLAYER 1 IF PLAYING SINGLE PLAYER.
  
- IF YOU'RE PLAYING 2 PLAYER, WASD AND ZXC FOR PLAYER 1, ARROW KEYS AND JKL FOR PLAYER 2
+ IF YOU'RE PLAYING 2 PLAYER, WASD AND FGH FOR PLAYER 1, ARROW KEYS AND L;' FOR PLAYER 2
  */
 
 // global variables
@@ -127,6 +127,15 @@ void keyPressed() {
     if (key == 'd') {
       player1.right = true;
     }
+    if (key == 'f') {
+      player1.slash = true;
+    }
+    if (key == 'g') {
+      player1.kick = true;
+    }
+    if (key == 'h') {
+      player1.special = true;
+    }
   }
   if (multiplayer) {
     if (key == 'w') {
@@ -141,6 +150,15 @@ void keyPressed() {
     if (key == 'd') {
       player1.right = true;
     }
+    if (key == 'f') {
+      player1.slash = true;
+    }
+    if (key == 'g') {
+      player1.kick = true;
+    }
+    if (key == 'h') {
+      player1.special = true;
+    }
     if (keyCode == UP) {
       player2.jump();
     }
@@ -152,6 +170,15 @@ void keyPressed() {
     }
     if (keyCode == RIGHT) {
       player2.right = true;
+    }
+    if (key == 'l') {
+      player2.slash = true;
+    }
+    if (key == ';') {
+      player2.kick = true;
+    }
+    if (key == '\'') {
+      player2.special = true;
     }
   }
 }
@@ -166,6 +193,15 @@ void keyReleased() {
     if (key == 'd') {
       player1.right = false;
     }
+    if (key == 'f') {
+      player1.slash = false;
+    }
+    if (key == 'g') {
+      player1.kick = false;
+    }
+    if (key == 'h') {
+      player1.special = false;
+    }
   }
   if (multiplayer) {
     if (key == 'a') {
@@ -177,6 +213,15 @@ void keyReleased() {
     if (key == 'd') {
       player1.right = false;
     }
+    if (key == 'f') {
+      player1.slash = false;
+    }
+    if (key == 'g') {
+      player1.kick = false;
+    }
+    if (key == 'h') {
+      player1.special = false;
+    }
     if (keyCode == LEFT) {
       player2.left = false;
     }
@@ -185,6 +230,15 @@ void keyReleased() {
     }
     if (keyCode == RIGHT) {
       player2.right = false;
+    }
+    if (key == 'l') {
+      player2.slash = false;
+    }
+    if (key == ';') {
+      player2.kick = false;
+    }
+    if (key == '\'') {
+      player2.special = false;
     }
   }
 }
