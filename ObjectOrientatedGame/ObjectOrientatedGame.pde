@@ -66,12 +66,12 @@ void draw() {
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
- //   rect(500, 200, 200, 100);
-   image(singlePlayer, 300, 100, 350, 100);
-   //multiplayer button image
-   image(multiPlayer, 375, 210, 275, 90);
-   //training button image
-   image(training, 290, 310, 355, 100);
+    //   rect(500, 200, 200, 100);
+    image(singlePlayer, 300, 100, 350, 100);
+    //multiplayer button image
+    image(multiPlayer, 375, 210, 275, 90);
+    //training button image
+    image(training, 290, 310, 355, 100);
   }
   if (trainingBool) {
     gameStart = true;
@@ -97,12 +97,12 @@ void draw() {
 void mousePressed() {
   if (!gameStart) {
     //check if the mouse is clicking where the single player button is
-    if((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)){
+    if ((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)) {
       println("pressed singleplayer");
       single = true;
     }
     //check if the mouse is clicking where the multiplayer button is
-    if((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)){
+    if ((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)) {
       println("pressed multiplayer");
       multiplayer = true;
     }
@@ -111,7 +111,6 @@ void mousePressed() {
       println("Pressed training");
       trainingBool = true;
     }
-    
   }
 }
 void keyPressed() {
@@ -129,8 +128,34 @@ void keyPressed() {
       player1.right = true;
     }
   }
+  if (multiplayer) {
+    if (key == 'w') {
+      player1.jump();
+    }
+    if (key == 'a') {
+      player1.left = true;
+    }
+    if (key == 's') {
+      player1.dodge = true;
+    }
+    if (key == 'd') {
+      player1.right = true;
+    }
+    if (keyCode == UP) {
+      player2.jump();
+    }
+    if (keyCode == LEFT) {
+      player2.left = true;
+    }
+    if (keyCode == DOWN) {
+      player2.dodge = true;
+    }
+    if (keyCode == RIGHT) {
+      player2.right = true;
+    }
+  }
 }
-void keyReleased(){
+void keyReleased() {
   if (single) {
     if (key == 'a') {
       player1.left = false;
@@ -140,6 +165,26 @@ void keyReleased(){
     }
     if (key == 'd') {
       player1.right = false;
+    }
+  }
+  if (multiplayer) {
+    if (key == 'a') {
+      player1.left = false;
+    }
+    if (key == 's') {
+      player1.dodge = false;
+    }
+    if (key == 'd') {
+      player1.right = false;
+    }
+    if (keyCode == LEFT) {
+      player2.left = false;
+    }
+    if (keyCode == DOWN) {
+      player2.dodge = false;
+    }
+    if (keyCode == RIGHT) {
+      player2.right = false;
     }
   }
 }
