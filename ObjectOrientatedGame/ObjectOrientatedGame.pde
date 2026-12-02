@@ -10,6 +10,7 @@ boolean isReset = false;
 boolean gameStart = false;
 boolean choiceDone = false;
 boolean trainingBool = false;
+boolean single = false;
 
 //int
 int randomMap;
@@ -38,7 +39,8 @@ PImage icon;
 
 //Classes
 
-Player player = new Player();
+Player player1 = new Player();
+Player player2 = new Player();
 
 void setup() {
   size(700, 500);
@@ -60,7 +62,7 @@ void setup() {
 }
 
 void draw() {
- // background(startingScreen);
+  background(startingScreen);
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
@@ -73,18 +75,20 @@ void draw() {
   }
   if (trainingBool) {
     gameStart = true;
-    player.display();
-    player.move();
+    player1.display();
+    player1.move();
   }
-  if (!multiplayer) {
+  if (single) {
     gameStart = true;
-    player.display();
-    player.move();
+    player1.display();
+    player1.move();
   }
   if (multiplayer) {
     gameStart = true;
-    player.display();
-    player.move();
+    player1.display();
+    player1.move();
+    player2.display();
+    player2.move();
   }
   if (choiceDone) {
     println("Player Choice Selected");
@@ -95,7 +99,7 @@ void mousePressed() {
     //check if the mouse is clicking where the single player button is
     if((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)){
       println("pressed singleplayer");
-      multiplayer = false;
+      single = true;
     }
     //check if the mouse is clicking where the multiplayer button is
     if((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)){
@@ -111,31 +115,31 @@ void mousePressed() {
   }
 }
 void keyPressed() {
-  if (!multiplayer) {
+  if (single) {
     if (key == 'w') {
-      player.jump();
+      player1.jump();
     }
     if (key == 'a') {
-      player.left = true;
+      player1.left = true;
     }
     if (key == 's') {
-      player.dodge = true;
+      player1.dodge = true;
     }
     if (key == 'd') {
-      player.right = true;
+      player1.right = true;
     }
   }
 }
 void keyReleased(){
-  if (!multiplayer) {
+  if (single) {
     if (key == 'a') {
-      player.left = false;
+      player1.left = false;
     }
     if (key == 's') {
-      player.dodge = false;
+      player1.dodge = false;
     }
     if (key == 'd') {
-      player.right = false;
+      player1.right = false;
     }
   }
 }
