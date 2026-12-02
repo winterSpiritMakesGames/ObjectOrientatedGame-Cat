@@ -16,10 +16,10 @@ class Player {
   PVector p; //position
   PVector v; //velocity
   PVector a; //acceleration / gravity
-  
-  //color 
+
+  //color
   color playerColor;
-  
+
   Player() {
     v = new PVector(3, 0);
     a = new PVector(0, 0.32);
@@ -60,11 +60,18 @@ class Player {
     } else if (!dodge) {
       s = 50;
     }
-    if(slash){
+    if (slash) {
       println("slash");
-    }else if(kick){
+      if (left) {
+        ellipse(p.x-55, p.y, 10, 10);
+      } else if (right) {
+        ellipse(p.x+55, p.y, 10, 10);
+      } else {
+        ellipse(p.x+55, p.y, 10, 10);
+      }
+    } else if (kick) {
       println("kick");
-    }else if(special){
+    } else if (special) {
       println("special activated");
     }
   }

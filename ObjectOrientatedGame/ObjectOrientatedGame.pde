@@ -123,6 +123,20 @@ void mousePressed() {
   }
 }
 void keyPressed() {
+  if(!gameStart){
+    if(key == '1'){
+      println("pressed singleplayer");
+      single = true;
+    }
+    if(key == '2'){
+      println("pressed multiplayer");
+      multiplayer = true;
+    }
+    if((key == '3') || (key == '4')){
+      println("Pressed training");
+      trainingBool = true;
+    }
+  }
   if (single) {
     if (key == 'w') {
       player1.jump();
