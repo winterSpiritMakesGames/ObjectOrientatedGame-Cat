@@ -11,6 +11,8 @@ boolean gameStart = false;
 boolean choiceDone = false;
 boolean trainingBool = false;
 boolean single = false;
+boolean world = false;
+boolean randomBattle = false;
 
 //int
 int randomMap;
@@ -41,6 +43,8 @@ PImage icon;
 
 Player player1 = new Player();
 Player player2 = new Player();
+
+Bot bot = new Bot();
 
 void setup() {
   size(700, 500);
@@ -77,6 +81,7 @@ void draw() {
     for (int i = 0; i < 75; i += 25) {
       lives.add(new Lives(i+25));
     }
+    
   }
   if (single) {
     gameStart = true;
@@ -85,6 +90,7 @@ void draw() {
     for (int i = 0; i < 75; i += 25) {
       lives.add(new Lives(i+25));
     }
+    bot.display();
   }
   if (multiplayer) {
     gameStart = true;
@@ -123,23 +129,29 @@ void mousePressed() {
   }
 }
 void keyPressed() {
-  if(!gameStart){
-    if(key == '1'){
+  if (!gameStart) {
+    if (key == '1') {
       println("pressed singleplayer");
       single = true;
     }
-    if(key == '2'){
+    if (key == '2') {
       println("pressed multiplayer");
       multiplayer = true;
     }
-    if((key == '3') || (key == '4')){
+    if ((key == '3') || (key == '4')) {
       println("Pressed training");
       trainingBool = true;
+    }
+    if(single){
+      if(key == '1'){
+        
+      }
     }
   }
   if (single) {
     if (key == 'w') {
       player1.jump();
+      bot.jump();
     }
     if (key == 'a') {
       player1.left = true;
