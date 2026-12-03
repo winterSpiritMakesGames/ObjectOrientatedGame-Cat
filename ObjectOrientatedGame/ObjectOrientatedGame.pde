@@ -144,6 +144,12 @@ void keyPressed() {
     }
     if(single){
       if(key == '1'){
+        //world
+        println("World exploration not available in demo.");
+      }
+      if(key == '2'){
+        println("random battle mode activated!");
+        randomBattle = true;
         
       }
     }
