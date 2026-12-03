@@ -66,13 +66,19 @@ class Player {
         ellipse(p.x-55, p.y, 10, 10);
       } else if (right) {
         ellipse(p.x+55, p.y, 10, 10);
-      } else {
-        ellipse(p.x+55, p.y, 10, 10);
+      } else if (jump){
+        ellipse(p.x, p.y - 55, 10, 10);
       }
     } else if (kick) {
       println("kick");
     } else if (special) {
       println("special activated");
+    }
+  }
+  void hitCheck(){
+    if(slash){
+     // if(dist()){
+    // }
     }
   }
 }

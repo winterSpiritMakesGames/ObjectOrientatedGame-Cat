@@ -157,7 +157,7 @@ void keyPressed() {
   if (single) {
     if (key == 'w') {
       player1.jump();
-      bot.jump();
+      //bot.jump();
     }
     if (key == 'a') {
       player1.left = true;
