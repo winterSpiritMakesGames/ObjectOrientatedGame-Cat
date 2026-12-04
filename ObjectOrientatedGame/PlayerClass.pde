@@ -32,6 +32,7 @@ class Player {
     landedCheck();
     fill(playerColor);
     ellipse(p.x, p.y, 50, s);
+   // hitCheck();
   }
   void jump() {
     if (jump) {
@@ -61,7 +62,7 @@ class Player {
       s = 50;
     }
     if (slash) {
-      println("slash");
+     // println("slash");
       if (left) {
         ellipse(p.x-55, p.y, 10, 10);
       } else if (right) {
@@ -75,10 +76,5 @@ class Player {
       println("special activated");
     }
   }
-  void hitCheck(){
-    if(slash){
-     // if(dist()){
-    // }
-    }
-  }
+  
 }

@@ -98,6 +98,7 @@ void draw() {
     player1.move();
     player2.display();
     player2.move();
+    bot.display();
     for (int i = 0; i < 75; i += 25) {
       lives.add(new Lives(i+25));
     }

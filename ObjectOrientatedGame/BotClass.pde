@@ -33,6 +33,9 @@ class Bot{
     fill(0);
     rect(pos.x, pos.y, 50,50);
     landedCheck();
+    hitCheck();
+    movement();
+    
   }
    void jump() {
     if (jump) {
@@ -49,6 +52,28 @@ class Bot{
       acc.y = 0;
       isJumping = false;
       jump = true;
+    }
+  }
+  void hitCheck(){
+    if(player1.slash){
+      println(dist(player1.p.x+55, player1.p.y, pos.x, pos.y));
+      if(player1.left && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y)) >= 0.0))){
+        println("BOT HIT!");
+     } else if (player1.right && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y)) >= 0.0))){
+        println("BOT HIT!");
+     }
+     else if (player1.jump && ((dist(player1.p.x, player1.p.y -55, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x, player1.p.y - 55, pos.x, pos.y)) >= 0.0))){
+        println("BOT HIT!");
+     }
+    }
+  }
+  void movement(){
+    if(multiplayer){
+      if(dist(player1.p.x, player1.p.y, pos.x, pos.y) > dist(player2.p.x, player2.p.y, pos.x, pos.y)){
+        println("moving bot now to player 2");
+      } else if(dist(player1.p.x, player1.p.y, pos.x, pos.y) < dist(player2.p.x, player2.p.y, pos.x, pos.y)){
+        println("moving bot to player 1");
+      }
     }
   }
 }
