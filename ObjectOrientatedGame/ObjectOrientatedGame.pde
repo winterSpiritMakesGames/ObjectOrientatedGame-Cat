@@ -13,6 +13,7 @@ boolean trainingBool = false;
 boolean single = false;
 boolean world = false;
 boolean randomBattle = false;
+boolean setChoices = false;
 
 //int
 int randomMap;
@@ -65,14 +66,14 @@ void setup() {
 void draw() {
   background(startingScreen);
   if (!gameStart) {
-    //singleplayer button
-    fill(100, 0, 0);
-    //   rect(500, 200, 200, 100);
-    image(singlePlayer, 300, 100, 350, 100);
     //multiplayer button image
     image(multiPlayer, 375, 210, 275, 90);
+    filter(GRAY);
     //training button image
     image(training, 290, 310, 355, 100);
+    filter(ERODE);
+    //singleplayer button
+    image(singlePlayer, 300, 100, 350, 100);
   }
   if (trainingBool) {
     gameStart = true;
@@ -81,7 +82,6 @@ void draw() {
     for (int i = 0; i < 75; i += 25) {
       lives.add(new Lives(i+25));
     }
-    
   }
   if (single) {
     gameStart = true;
@@ -116,16 +116,19 @@ void mousePressed() {
     if ((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)) {
       println("pressed singleplayer");
       single = true;
+      setChoices = true;
     }
     //check if the mouse is clicking where the multiplayer button is
     if ((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)) {
       println("pressed multiplayer");
       multiplayer = true;
+      setChoices = true;
     }
     //check if the mouse is clicking where the training button is.
     if ((mouseX > 300 && mouseX < 600) && (mouseY >310 && mouseY <410)) {
       println("Pressed training");
       trainingBool = true;
+      setChoices = true;
     }
   }
 }
@@ -143,15 +146,14 @@ void keyPressed() {
       println("Pressed training");
       trainingBool = true;
     }
-    if(single){
-      if(key == '1'){
+    if (single) {
+      if (key == '1') {
         //world
         println("World exploration not available in demo.");
       }
-      if(key == '2'){
+      if (key == '2') {
         println("random battle mode activated!");
         randomBattle = true;
-        
       }
     }
   }
