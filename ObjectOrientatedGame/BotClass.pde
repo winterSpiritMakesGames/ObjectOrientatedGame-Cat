@@ -20,7 +20,7 @@ class Bot {
   boolean kick = false;
   boolean special = false;
   boolean isJumping = false;
-  
+
   //boolean for if the player is in range
   boolean inRange = false;
 
@@ -75,15 +75,20 @@ class Bot {
   void movement() {
     //create a timer for jump patterns
     timer++;
-    //jump timer int 
-    randomJump = int(random(600,6000));
-    if(timer > randomJump){
+    //jump timer int
+    randomJump = int(random(600, 6000));
+    if (timer > randomJump) {
       timer = 0;
       jump();
-      randomJump = int(random(600,6000));
+      randomJump = int(random(600, 6000));
+      
+    }
+    //timer for random attacks
+    if(timer> int(random(100,1000))){
+      randomInt = int(random(1, 6));
     }
     //check if the bots x position is out of the screen
-    if(pos.x < 0 || pos.x > width){
+    if (pos.x < 0 || pos.x > width) {
       println("bot health - 1");
       pos = new PVector(200, 10);
     }
@@ -112,9 +117,9 @@ class Bot {
         println("moving bot to player 1");
         if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
           // println("moving to player");
-          inRange = true;
-        } else {
           inRange = false;
+        } else {
+          inRange = true;
           if (player1.p.x > pos.x) {
             pos.x += vel.x;
             randomInt = int(random(1, 6));
@@ -130,19 +135,24 @@ class Bot {
     if (single) {
       if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
         // println("moving to player");
-        inRange = true;
-      } else {
         inRange = false;
+      } else {
+        inRange = true;
         if (player1.p.x > pos.x) {
           pos.x += vel.x;
           randomInt = int(random(1, 6));
           attack(randomInt);
         } else if (player1.p.x < pos.x) {
           pos.x -= vel.x;
-          randomInt = int(random(1, 6));
+          
           attack(randomInt);
         }
       }
+    }
+    if(slash){
+      ellipse(pos.x + 50, pos.y, 5,5);
+    }else if(kick){
+      println("kick!");
     }
   }
 
