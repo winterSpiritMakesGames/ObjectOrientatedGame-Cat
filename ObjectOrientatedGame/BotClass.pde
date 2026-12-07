@@ -26,18 +26,21 @@ class Bot {
 
   int randomInt = 0;
   int randomJump = 0;
-
+  
+  Gif lionIdle;
+  
   Bot() {
     pos = new PVector(200, 10);
     vel = new PVector(3, 0);
-    acc = new PVector(0, 0.23);
+    acc = new PVector(0, 0.23); 
   }
 
   void display() {
     vel.y += acc.y;
     pos.y += vel.y;
-    fill(0);
-    rect(pos.x, pos.y, 50, 50);
+    drawAnimations(0);
+   // fill(0);
+    //rect(pos.x, pos.y, 50, 50);
     landedCheck();
     hitCheck();
     movement();

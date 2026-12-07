@@ -3,6 +3,9 @@
  IF YOU'RE PLAYING 2 PLAYER, WASD AND FGH FOR PLAYER 1, ARROW KEYS AND L;' FOR PLAYER 2
  */
 
+import gifAnimation.*;
+
+
 // global variables
 boolean gameOver = false;
 boolean multiplayer = false;
@@ -14,9 +17,17 @@ boolean single = false;
 boolean world = false;
 boolean randomBattle = false;
 
+
+
 //int
 int randomMap;
 int timer;
+
+//0 = idle
+//1 = walk
+//2 = scratch
+//3 = kick
+int botAnimation = 0;
 
 //PVector (gravity)
 PVector gravity = new PVector(0, -9.8);
@@ -24,6 +35,10 @@ PVector gravity = new PVector(0, -9.8);
 //arrayListsrandom(255)
 ArrayList<Lives> lives = new ArrayList<Lives>();
 ArrayList<PImage> cat1Animations = new ArrayList<PImage>();
+
+
+Gif[] botIdle = new Gif[3];
+
 
 //string for player choice
 String catChoice = "";
@@ -38,6 +53,7 @@ PImage singlePlayer;
 PImage multiPlayer;
 PImage training;
 PImage icon;
+
 
 //Classes
 
@@ -60,7 +76,11 @@ void setup() {
   multiPlayer = loadImage("Asset 2.png");
   training = loadImage("Asset 3.png");
   icon = loadImage("Asset 4.png");
+  
+  botIdle[0] = new Gif(this, "lionIdle.gif");
+  botIdle[0].play();
 }
+
 
 void draw() {
   background(startingScreen);
@@ -91,6 +111,7 @@ void draw() {
       lives.add(new Lives(i+25));
     }
     bot.display();
+    
   }
   if (multiplayer) {
     gameStart = true;
@@ -283,4 +304,11 @@ void keyReleased() {
       player2.special = false;
     }
   }
+}
+
+void drawAnimations(int animation){
+  if(animation == 0){
+    image(botIdle[animation], 50, 50);
+    
+  } 
 }
