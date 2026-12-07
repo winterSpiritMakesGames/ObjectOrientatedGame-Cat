@@ -46,7 +46,7 @@ Player player1 = new Player();
 //Player player2 = new Player();
 
 Bot bot = new Bot();
-Health botHealth = new Health(300);
+
 
 void setup() {
   size(700, 500);
@@ -92,11 +92,20 @@ void draw() {
       lives.add(new Lives(i+25));
     }
     bot.display();
-    botHealth.display();
+    bot.botHealth.display();
   }
   
   if (choiceDone) {
     println("Player Choice Selected");
+  }
+  
+  if(gameOver){
+    frameRate = 10;
+    rect(width/2, height/2, 400, 350);
+    fill(0);
+    text("Game Over, press 1 to try again.", width/2, 200);
+  } else {
+    println("Reset game");
   }
 }
 void mousePressed() {
@@ -171,6 +180,12 @@ void keyPressed() {
       player1.special = true;
     }
   }
+  if(gameOver){
+    if(key == '1'){
+      gameOver = false;
+      println("reset");
+    }
+  }
 }
 void keyReleased() {
   if (single) {
@@ -193,4 +208,5 @@ void keyReleased() {
       player1.special = false;
     }
   }
+  
 }

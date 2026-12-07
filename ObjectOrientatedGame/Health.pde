@@ -4,7 +4,8 @@ class Health{
     health = max;
   }
   void display(){
-    rect(20,20,30,health);
+    fill(255,0,0);
+    rect(width/2,50,health,30);
   }
   
 }
