@@ -43,9 +43,10 @@ PImage icon;
 //Classes
 
 Player player1 = new Player();
-Player player2 = new Player();
+//Player player2 = new Player();
 
 Bot bot = new Bot();
+Health botHealth = new Health(300);
 
 void setup() {
   size(700, 500);
@@ -91,21 +92,9 @@ void draw() {
       lives.add(new Lives(i+25));
     }
     bot.display();
+    botHealth.display();
   }
-  if (multiplayer) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    player2.display();
-    player2.move();
-    bot.display();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i + 500));
-    }
-  }
+  
   if (choiceDone) {
     println("Player Choice Selected");
   }
@@ -121,8 +110,9 @@ void mousePressed() {
     //check if the mouse is clicking where the multiplayer button is
     if ((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)) {
       println("pressed multiplayer");
-      multiplayer = true;
-      setChoices = true;
+      text("Multiplayer Not Available", 40, 200);
+      //multiplayer = true;
+    //  setChoices = true;
     }
     //check if the mouse is clicking where the training button is.
     if ((mouseX > 300 && mouseX < 600) && (mouseY >310 && mouseY <410)) {
@@ -138,11 +128,11 @@ void keyPressed() {
       println("pressed singleplayer");
       single = true;
     }
-    if (key == '2') {
+    /*if (key == '2') {
       println("pressed multiplayer");
       multiplayer = true;
-    }
-    if ((key == '3') || (key == '4')) {
+    }*/
+    if (key == '3') {
       println("Pressed training");
       trainingBool = true;
     }
@@ -152,7 +142,7 @@ void keyPressed() {
         println("World exploration not available in demo.");
       }
       if (key == '2') {
-        println("random battle mode activated!");
+        println("Battle Mode Activated");
         randomBattle = true;
       }
     }
@@ -181,50 +171,6 @@ void keyPressed() {
       player1.special = true;
     }
   }
-  if (multiplayer) {
-    if (key == 'w') {
-      player1.jump();
-    }
-    if (key == 'a') {
-      player1.left = true;
-    }
-    if (key == 's') {
-      player1.dodge = true;
-    }
-    if (key == 'd') {
-      player1.right = true;
-    }
-    if (key == 'f') {
-      player1.slash = true;
-    }
-    if (key == 'g') {
-      player1.kick = true;
-    }
-    if (key == 'h') {
-      player1.special = true;
-    }
-    if (keyCode == UP) {
-      player2.jump();
-    }
-    if (keyCode == LEFT) {
-      player2.left = true;
-    }
-    if (keyCode == DOWN) {
-      player2.dodge = true;
-    }
-    if (keyCode == RIGHT) {
-      player2.right = true;
-    }
-    if (key == 'l') {
-      player2.slash = true;
-    }
-    if (key == ';') {
-      player2.kick = true;
-    }
-    if (key == '\'') {
-      player2.special = true;
-    }
-  }
 }
 void keyReleased() {
   if (single) {
@@ -245,44 +191,6 @@ void keyReleased() {
     }
     if (key == 'h') {
       player1.special = false;
-    }
-  }
-  if (multiplayer) {
-    if (key == 'a') {
-      player1.left = false;
-    }
-    if (key == 's') {
-      player1.dodge = false;
-    }
-    if (key == 'd') {
-      player1.right = false;
-    }
-    if (key == 'f') {
-      player1.slash = false;
-    }
-    if (key == 'g') {
-      player1.kick = false;
-    }
-    if (key == 'h') {
-      player1.special = false;
-    }
-    if (keyCode == LEFT) {
-      player2.left = false;
-    }
-    if (keyCode == DOWN) {
-      player2.dodge = false;
-    }
-    if (keyCode == RIGHT) {
-      player2.right = false;
-    }
-    if (key == 'l') {
-      player2.slash = false;
-    }
-    if (key == ';') {
-      player2.kick = false;
-    }
-    if (key == '\'') {
-      player2.special = false;
     }
   }
 }
