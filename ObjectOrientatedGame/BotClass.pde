@@ -26,6 +26,9 @@ class Bot {
 
   int randomInt = 0;
   int randomJump = 0;
+  int health = 300;
+  
+  Health healthBar = new Health(health);
 
   Gif lionIdle;
 
@@ -44,6 +47,7 @@ class Bot {
     landedCheck();
     hitCheck();
     movement();
+    healthBar.display();
   }
   void jump() {
     if (jump) {
@@ -67,10 +71,13 @@ class Bot {
       // println(dist(player1.p.x+55, player1.p.y, pos.x, pos.y));
       if (player1.left && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y)) >= 0.0))) {
         println("BOT HIT!");
+        healthBar.health--;
       } else if (player1.right && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y)) >= 0.0))) {
         println("BOT HIT!");
+        healthBar.health--;
       } else if (player1.jump && ((dist(player1.p.x, player1.p.y -55, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x, player1.p.y - 55, pos.x, pos.y)) >= 0.0))) {
         println("BOT HIT!");
+        healthBar.health--;
       }
     }
   }
@@ -94,65 +101,24 @@ class Bot {
       println("bot health - 1");
       pos = new PVector(200, 10);
     }
-    //check if the player chose multiplayer
-    /*  if (multiplayer) {
-     //if the player 2 is closer to the bot
-     if (dist(player1.p.x, player1.p.y, pos.x, pos.y) > dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
-     println("moving bot now to player 2");
-     //if the second player
-     if (dist(player2.p.x, player2.p.y, pos.x, pos.y) < 100.0) {
-     // println("moving to player");
-     inRange = true;
-     } else {
-     inRange = false;
-     if (player2.p.x > pos.x) {
-     pos.x += vel.x;
-     randomInt = int(random(1, 6));
-     attack(randomInt);
-     } else if (player2.p.x < pos.x) {
-     pos.x -= vel.x;
-     randomInt = int(random(1, 6));
-     attack(randomInt);
-     }
-     }
-     } else if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
-     println("moving bot to player 1");
-     if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
-     // println("moving to player");
-     inRange = false;
-     } else {
-     inRange = true;
-     if (player1.p.x > pos.x) {
-     pos.x += vel.x;
-     randomInt = int(random(1, 6));
-     attack(randomInt);
-     drawLion(1);
-     } else if (player1.p.x < pos.x) {
-     pos.x -= vel.x;
-     randomInt = int(random(1, 6));
-     attack(randomInt);
-     drawLion(1);
-     }
-     }
-     }
-     }*/
     if (single) {
       if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
         // println("moving to player");
         inRange = false;
-        drawLion(0);
+        drawLion(0, false);
       } else {
         inRange = true;
         if (player1.p.x > pos.x) {
           pos.x += vel.x;
           randomInt = int(random(1, 6));
           attack(randomInt);
-          drawLion(1);
+          drawLion(1, false);
         } else if (player1.p.x < pos.x) {
           pos.x -= vel.x;
           randomInt = int(random(1, 6));
-          drawLion(1);
+          drawLion(1, false);
           attack(randomInt);
+          flip = true;
         }
       }
     }
@@ -167,7 +133,9 @@ class Bot {
     if (inRange) {
       if (attackNum == 1) {
         slash = true;
+        drawLion(0, true);
       } else if (attackNum == 2) {
+        drawLion(1, true);
         kick = true;
       } else if (attackNum == 3) {
         special = true;

@@ -16,7 +16,7 @@ boolean trainingBool = false;
 boolean single = false;
 boolean world = false;
 boolean randomBattle = false;
-
+boolean flip = false;
 
 
 //int
@@ -25,9 +25,11 @@ int timer;
 
 //0 = idle
 //1 = walk
-//2 = scratch
-//3 = kick
 int botAnimation = 0;
+
+//1 = scratch
+//2 = kick
+int botAttack = 0;
 
 //PVector (gravity)
 PVector gravity = new PVector(0, -9.8);
@@ -38,6 +40,7 @@ ArrayList<PImage> cat1Animations = new ArrayList<PImage>();
 
 
 Gif[] lionArray = new Gif[3];
+PImage[] lionAttack = new PImage[4];
 
 
 //string for player choice
@@ -76,12 +79,13 @@ void setup() {
   multiPlayer = loadImage("Asset 2.png");
   training = loadImage("Asset 3.png");
   icon = loadImage("Asset 4.png");
-  
+
   lionArray[0] = new Gif(this, "lionIdle.gif");
   lionArray[0].play();
   lionArray[1] = new Gif(this, "lionWalk.gif");
   lionArray[1].play();
-  
+  lionAttack[0] = loadImage("lionSlash.png");
+  lionAttack[1] = loadImage("lionKick.png");
 }
 
 
@@ -104,7 +108,6 @@ void draw() {
     for (int i = 0; i < 75; i += 25) {
       lives.add(new Lives(i+25));
     }
-    
   }
   if (single) {
     gameStart = true;
@@ -114,7 +117,6 @@ void draw() {
       lives.add(new Lives(i+25));
     }
     bot.display();
-    
   }
   if (multiplayer) {
     gameStart = true;
@@ -167,15 +169,14 @@ void keyPressed() {
       println("Pressed training");
       trainingBool = true;
     }
-    if(single){
-      if(key == '1'){
+    if (single) {
+      if (key == '1') {
         //world
         println("World exploration not available in demo.");
       }
-      if(key == '2'){
+      if (key == '2') {
         println("random battle mode activated!");
         randomBattle = true;
-        
       }
     }
   }
@@ -309,6 +310,10 @@ void keyReleased() {
   }
 }
 
-void drawLion(int animation){
-  image(lionArray[animation], bot.pos.x, bot.pos.y - 50);
+void drawLion(int animation, boolean attack) {
+  if (!attack) {
+    image(lionArray[animation], bot.pos.x, bot.pos.y - 50);
+  } else {
+    image(lionAttack[animation], bot.pos.x, bot.pos.y-50);
+  }
 }
