@@ -37,7 +37,7 @@ ArrayList<Lives> lives = new ArrayList<Lives>();
 ArrayList<PImage> cat1Animations = new ArrayList<PImage>();
 
 
-Gif[] botIdle = new Gif[3];
+Gif[] lionArray = new Gif[3];
 
 
 //string for player choice
@@ -77,8 +77,11 @@ void setup() {
   training = loadImage("Asset 3.png");
   icon = loadImage("Asset 4.png");
   
-  botIdle[0] = new Gif(this, "lionIdle.gif");
-  botIdle[0].play();
+  lionArray[0] = new Gif(this, "lionIdle.gif");
+  lionArray[0].play();
+  lionArray[1] = new Gif(this, "lionWalk.gif");
+  lionArray[1].play();
+  
 }
 
 
@@ -306,9 +309,6 @@ void keyReleased() {
   }
 }
 
-void drawAnimations(int animation){
-  if(animation == 0){
-    image(botIdle[animation], 50, 50);
-    
-  } 
+void drawLion(int animation){
+  image(lionArray[animation], bot.pos.x, bot.pos.y - 50);
 }

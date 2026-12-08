@@ -26,20 +26,20 @@ class Bot {
 
   int randomInt = 0;
   int randomJump = 0;
-  
+
   Gif lionIdle;
-  
+
   Bot() {
     pos = new PVector(200, 10);
     vel = new PVector(3, 0);
-    acc = new PVector(0, 0.23); 
+    acc = new PVector(0, 0.23);
   }
 
   void display() {
     vel.y += acc.y;
     pos.y += vel.y;
-    drawAnimations(0);
-   // fill(0);
+
+    // fill(0);
     //rect(pos.x, pos.y, 50, 50);
     landedCheck();
     hitCheck();
@@ -84,10 +84,9 @@ class Bot {
       timer = 0;
       jump();
       randomJump = int(random(600, 6000));
-      
     }
     //timer for random attacks
-    if(timer> int(random(100,1000))){
+    if (timer> int(random(100, 1000))) {
       randomInt = int(random(1, 6));
     }
     //check if the bots x position is out of the screen
@@ -96,65 +95,70 @@ class Bot {
       pos = new PVector(200, 10);
     }
     //check if the player chose multiplayer
-    if (multiplayer) {
-      //if the player 2 is closer to the bot
-      if (dist(player1.p.x, player1.p.y, pos.x, pos.y) > dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
-        println("moving bot now to player 2");
-        //if the second player
-        if (dist(player2.p.x, player2.p.y, pos.x, pos.y) < 100.0) {
-          // println("moving to player");
-          inRange = true;
-        } else {
-          inRange = false;
-          if (player2.p.x > pos.x) {
-            pos.x += vel.x;
-            randomInt = int(random(1, 6));
-            attack(randomInt);
-          } else if (player2.p.x < pos.x) {
-            pos.x -= vel.x;
-            randomInt = int(random(1, 6));
-            attack(randomInt);
-          }
-        }
-      } else if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
-        println("moving bot to player 1");
-        if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
-          // println("moving to player");
-          inRange = false;
-        } else {
-          inRange = true;
-          if (player1.p.x > pos.x) {
-            pos.x += vel.x;
-            randomInt = int(random(1, 6));
-            attack(randomInt);
-          } else if (player1.p.x < pos.x) {
-            pos.x -= vel.x;
-            randomInt = int(random(1, 6));
-            attack(randomInt);
-          }
-        }
-      }
-    }
+    /*  if (multiplayer) {
+     //if the player 2 is closer to the bot
+     if (dist(player1.p.x, player1.p.y, pos.x, pos.y) > dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
+     println("moving bot now to player 2");
+     //if the second player
+     if (dist(player2.p.x, player2.p.y, pos.x, pos.y) < 100.0) {
+     // println("moving to player");
+     inRange = true;
+     } else {
+     inRange = false;
+     if (player2.p.x > pos.x) {
+     pos.x += vel.x;
+     randomInt = int(random(1, 6));
+     attack(randomInt);
+     } else if (player2.p.x < pos.x) {
+     pos.x -= vel.x;
+     randomInt = int(random(1, 6));
+     attack(randomInt);
+     }
+     }
+     } else if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < dist(player2.p.x, player2.p.y, pos.x, pos.y)) {
+     println("moving bot to player 1");
+     if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
+     // println("moving to player");
+     inRange = false;
+     } else {
+     inRange = true;
+     if (player1.p.x > pos.x) {
+     pos.x += vel.x;
+     randomInt = int(random(1, 6));
+     attack(randomInt);
+     drawLion(1);
+     } else if (player1.p.x < pos.x) {
+     pos.x -= vel.x;
+     randomInt = int(random(1, 6));
+     attack(randomInt);
+     drawLion(1);
+     }
+     }
+     }
+     }*/
     if (single) {
       if (dist(player1.p.x, player1.p.y, pos.x, pos.y) < 100.0) {
         // println("moving to player");
         inRange = false;
+        drawLion(0);
       } else {
         inRange = true;
         if (player1.p.x > pos.x) {
           pos.x += vel.x;
           randomInt = int(random(1, 6));
           attack(randomInt);
+          drawLion(1);
         } else if (player1.p.x < pos.x) {
           pos.x -= vel.x;
-          
+          randomInt = int(random(1, 6));
+          drawLion(1);
           attack(randomInt);
         }
       }
     }
-    if(slash){
-      ellipse(pos.x + 50, pos.y, 5,5);
-    }else if(kick){
+    if (slash) {
+      ellipse(pos.x + 50, pos.y, 5, 5);
+    } else if (kick) {
       println("kick!");
     }
   }
