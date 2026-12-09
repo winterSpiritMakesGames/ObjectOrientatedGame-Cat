@@ -66,14 +66,14 @@ Player player2 = new Player();
 Bot bot = new Bot();
 
 void setup() {
-  size(700, 500);
+  size(1280, 1024);
   rectMode(CENTER);
   ellipseMode(CENTER);
-  for (int i = 0; i < 700; i= i+ 100) {
-    line(i, 0, i, 500);
+  for (int i = 0; i < width; i= i+ 100) {
+    line(i, 0, i, width);
   }
-  for (int i = 0; i < 500; i= i+ 100) {
-    line(0, i, 700, i);
+  for (int i = 0; i < height; i= i+ 100) {
+    line(0, i, height, i);
   }
   singlePlayer = loadImage("Asset 1.png");
   multiPlayer = loadImage("Asset 2.png");
@@ -90,7 +90,7 @@ void setup() {
 
 
 void draw() {
-  background(startingScreen);
+//  background(startingScreen);
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
