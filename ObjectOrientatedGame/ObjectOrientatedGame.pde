@@ -101,37 +101,7 @@ void draw() {
     //training button image
     image(training, 290, 310, 355, 100);
   }
-  if (trainingBool) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-  }
-  if (single) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-    bot.display();
-  }
-  if (multiplayer) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    player2.display();
-    player2.move();
-    bot.display();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i + 500));
-    }
-  }
+
   if (choiceDone) {
     println("Player Choice Selected");
   }
@@ -142,16 +112,19 @@ void mousePressed() {
     if ((mouseX > 300 && mouseX < 600) && (mouseY >100 && mouseY <200)) {
       println("pressed singleplayer");
       single = true;
+      reset();
     }
     //check if the mouse is clicking where the multiplayer button is
     if ((mouseX > 380 && mouseX < 645) && (mouseY >210 && mouseY <300)) {
       println("pressed multiplayer");
       multiplayer = true;
+      reset();
     }
     //check if the mouse is clicking where the training button is.
     if ((mouseX > 300 && mouseX < 600) && (mouseY >310 && mouseY <410)) {
       println("Pressed training");
       trainingBool = true;
+      reset();
     }
   }
 }
@@ -160,14 +133,17 @@ void keyPressed() {
     if (key == '1') {
       println("pressed singleplayer");
       single = true;
+      reset();
     }
     if (key == '2') {
       println("pressed multiplayer");
       multiplayer = true;
+      reset();
     }
     if ((key == '3') || (key == '4')) {
       println("Pressed training");
       trainingBool = true;
+      reset();
     }
     if (single) {
       if (key == '1') {
@@ -315,5 +291,38 @@ void drawLion(int animation, boolean attack) {
     image(lionArray[animation], bot.pos.x, bot.pos.y - 50);
   } else {
     image(lionAttack[animation], bot.pos.x, bot.pos.y-50);
+  }
+}
+void reset() {
+  if (trainingBool) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
+  }
+  if (single) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
+    bot.display();
+  }
+  if (multiplayer) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    player2.display();
+    player2.move();
+    bot.display();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i + 500));
+    }
   }
 }
