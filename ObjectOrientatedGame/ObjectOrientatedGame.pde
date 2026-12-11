@@ -90,7 +90,7 @@ void setup() {
 
 
 void draw() {
-//  background(startingScreen);
+  background(startingScreen);
   if (!gameStart) {
     //singleplayer button
     fill(100, 0, 0);
@@ -101,6 +101,37 @@ void draw() {
     //training button image
     image(training, 290, 310, 355, 100);
   }
+  if (trainingBool) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    for (int i = 0; i < 150; i += 50) {
+      lives.add(new Lives(i+50));
+    }
+  }
+  if (single) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    for (int i = 0; i < 150; i += 50) {
+      lives.add(new Lives(i+50));
+    }
+    bot.display();
+  }
+ /* if (multiplayer) {
+    gameStart = true;
+    player1.display();
+    player1.move();
+    player2.display();
+    player2.move();
+    bot.display();
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i+25));
+    }
+    for (int i = 0; i < 75; i += 25) {
+      lives.add(new Lives(i + 500));
+    }
+  }*/
 
   if (choiceDone) {
     println("Player Choice Selected");
@@ -180,7 +211,7 @@ void keyPressed() {
       player1.special = true;
     }
   }
-  if (multiplayer) {
+ /* if (multiplayer) {
     if (key == 'w') {
       player1.jump();
     }
@@ -223,7 +254,7 @@ void keyPressed() {
     if (key == '\'') {
       player2.special = true;
     }
-  }
+  }*/
 }
 void keyReleased() {
   if (single) {
@@ -289,40 +320,10 @@ void keyReleased() {
 void drawLion(int animation, boolean attack) {
   if (!attack) {
     image(lionArray[animation], bot.pos.x, bot.pos.y - 50);
-  } else {
-    image(lionAttack[animation], bot.pos.x, bot.pos.y-50);
-  }
+  } //else {
+//    image(lionAttack[animation], bot.pos.x, bot.pos.y-50);
+//  }
 }
 void reset() {
-  if (trainingBool) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-  }
-  if (single) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-    bot.display();
-  }
-  if (multiplayer) {
-    gameStart = true;
-    player1.display();
-    player1.move();
-    player2.display();
-    player2.move();
-    bot.display();
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i+25));
-    }
-    for (int i = 0; i < 75; i += 25) {
-      lives.add(new Lives(i + 500));
-    }
-  }
+  
 }

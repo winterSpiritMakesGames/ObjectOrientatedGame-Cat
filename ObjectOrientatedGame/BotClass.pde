@@ -70,13 +70,13 @@ class Bot {
     if (player1.slash) {
       // println(dist(player1.p.x+55, player1.p.y, pos.x, pos.y));
       if (player1.left && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x-55, player1.p.y, pos.x, pos.y)) >= 0.0))) {
-        println("BOT HIT!");
+   //     println("BOT HIT!");
         healthBar.health--;
       } else if (player1.right && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x+55, player1.p.y, pos.x, pos.y)) >= 0.0))) {
-        println("BOT HIT!");
+   //     println("BOT HIT!");
         healthBar.health--;
       } else if (player1.jump && ((dist(player1.p.x, player1.p.y -55, pos.x, pos.y) <= 10.0) && ((dist(player1.p.x, player1.p.y - 55, pos.x, pos.y)) >= 0.0))) {
-        println("BOT HIT!");
+   //     println("BOT HIT!");
         healthBar.health--;
       }
     }
@@ -98,7 +98,8 @@ class Bot {
     }
     //check if the bots x position is out of the screen
     if (pos.x < 0 || pos.x > width) {
-      println("bot health - 1");
+//      println("bot health - 1");
+      healthBar.health -=1;
       pos = new PVector(200, 10);
     }
     if (single) {

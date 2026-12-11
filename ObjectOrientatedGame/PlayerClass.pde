@@ -76,5 +76,10 @@ class Player {
       println("special activated");
     }
   }
-  
+  void hitCheck(){
+    if (bot.slash) {
+       println(dist(p.x+55, p.y, bot.pos.x, bot.pos.y));
+     
+    }
+  }
 }
