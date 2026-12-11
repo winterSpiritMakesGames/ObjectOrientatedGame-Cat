@@ -69,6 +69,7 @@ void setup() {
   size(1280, 1024);
   rectMode(CENTER);
   ellipseMode(CENTER);
+  imageMode(CENTER);
   for (int i = 0; i < width; i= i+ 100) {
     line(i, 0, i, width);
   }
@@ -95,7 +96,7 @@ void draw() {
     //singleplayer button
     fill(100, 0, 0);
     //   rect(500, 200, 200, 100);
-    image(singlePlayer, 300, 100, 350, 100);
+    image(singlePlayer, width - 500, height/3, 350*1.25, 100*1.25);
     //multiplayer button image
     image(multiPlayer, 375, 210, 275, 90);
     //training button image
